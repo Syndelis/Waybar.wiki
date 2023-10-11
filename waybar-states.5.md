@@ -1,56 +1,29 @@
-# waybar-states(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - states property
 
+OVERVIEW
+========
 
-<a name="overview"></a>
+Some modules support 'states' which allows percentage values to be used as styling triggers to apply a class when the value matches the declared state value.
 
-# Overview
+STATES
+======
 
+Every entry (**state**) consists of a **\<name\>** (typeof: **string**) and a **\<value\>** (typeof: **integer**).
 
-Some modules support 'states' which allows percentage values to be used as styling triggers to
-apply a class when the value matches the declared state value.
+> ·
+>
+> The state can be addressed as a CSS class in the **style.css**. The name of the CSS class is the **\<name\>** of the state. Each class gets activated when the current value is equal to or less than the configured **\<value\>** for the **battery** module, or equal to or greater than the configured **\<value\>** for all other modules.
 
+> ·
+>
+> Also, each state can have its own **format**. Those can be configured via **format-\<name\>**, or if you want to differentiate a bit more, as **format-\<status\>-\<state\>**.
 
-<a name="states"></a>
+EXAMPLE
+=======
 
-# States
-
-
-Every entry (**state**) consists of a **&lt;name&gt;** (typeof: **string**) and a **&lt;value&gt;** (typeof: **integer**).
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-The state can be addressed as a CSS class in the **style.css**. The name of the CSS class is the **&lt;name&gt;** of the state.
-Each class gets activated when the current value is equal to or less than the configured **&lt;value&gt;** for the **battery** module, or equal to or greater than the configured **&lt;value&gt;** for all other modules.
-
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-Also, each state can have its own **format**.
-Those can be configured via **format-&lt;name&gt;**, or if you want to differentiate a bit more, as **format-&lt;status&gt;-&lt;state&gt;**.
-
-
-
-<a name="example"></a>
-
-# Example
-
-
-    .RS 4
     "battery": {
     	"bat": "BAT2",
     	"interval": 60,
@@ -63,33 +36,20 @@ Those can be configured via **format-&lt;name&gt;**, or if you want to different
     	"max-length": 25
     }
 
+STYLING STATES
+==============
 
-<a name="styling-states"></a>
+> ·
+>
+> **\#battery.\<state\>** - **\<state\>** can be defined in the **config**.
 
-# Styling States
+EXAMPLE:
+========
 
+> ·
+>
+> **\#battery.warning: { background: orange; }**
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery.&lt;state&gt;**
-- **&lt;state&gt;** can be defined in the **config**.
-
-
-
-<a name="example"></a>
-
-# Example:
-
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery.warning: { background: orange; }**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery.critical: { background: red; }**
+> ·
+>
+> **\#battery.critical: { background: red; }**

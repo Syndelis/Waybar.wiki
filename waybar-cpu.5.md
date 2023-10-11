@@ -1,103 +1,86 @@
-# waybar-cpu(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - cpu module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **cpu** module displays the current cpu utilization.
 
+CONFIGURATION
+=============
 
-<a name="configuration"></a>
+**interval**:  
+typeof: integer  
+default: 10  
+The interval in which the information gets polled.
 
-# Configuration
+**format**:  
+typeof: string  
+default: {usage}%  
+The format, how information should be displayed. On {} data gets inserted.
 
+**format-icons**:  
+typeof: array/object  
+Based on the current usage, the corresponding icon gets selected.  
+The order is **low** to **high**. Or by the state if it is an object.
 
-**interval**:   
-	typeof: integer   
-	default: 10   
-	The interval in which the information gets polled.
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
-**format**:   
-	typeof: string    
-	default: {usage}%   
-	The format, how information should be displayed. On {} data gets inserted.
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**format-icons**:   
-	typeof: array/object   
-	Based on the current usage, the corresponding icon gets selected.   
-	The order is **low** to **high**. Or by the state if it is an object.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**max-length**:   
-	typeof: integer   
-	The maximum length in character the module should display.
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**states**:  
+typeof: object  
+A number of cpu usage states which get activated on certain usage levels. See **waybar-states(5)**.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module.
 
-**rotate**:   
-	typeof: integer   
-	Positive value to rotate the text label.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**states**:   
-	typeof: object   
-	A number of cpu usage states which get activated on certain usage levels. See **waybar-states(5)**.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**on-click**:   
-	typeof: string    
-	Command to execute when clicked on the module.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module.
 
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module.
-
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
-
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
-
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{load}**: Current cpu load.
 
@@ -115,15 +98,11 @@ The **cpu** module displays the current cpu utilization.
 
 **{icon**{n}**}**: Icon for cpu core n usage. Use like {icon0}.
 
-
-<a name="examples"></a>
-
-# Examples
-
+EXAMPLES
+========
 
 Basic configuration:
 
-    .RS 4
     "cpu": {
     	"interval": 10,
     	"format": "{}% ",
@@ -132,21 +111,15 @@ Basic configuration:
 
 Cpu usage per core rendered as icons:
 
-    .RS 4
     "cpu": {
     	"interval": 1,
     	"format": "{icon0}{icon1}{icon2}{icon3} {usage:>2}% ",
     	"format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
     },
 
+STYLE
+=====
 
-<a name="style"></a>
-
-# Style
-
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#cpu**
+> ·
+>
+> **\#cpu**

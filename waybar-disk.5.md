@@ -1,114 +1,97 @@
-# waybar-disk(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - disk module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **disk** module displays the current disk space used.
 
-
-<a name="configuration"></a>
-
-# Configuration
-
+CONFIGURATION
+=============
 
 Addressed by **disk**
 
-**path**:   
-	typeof: string   
-	default: "/"   
-	Any path residing in the filesystem or mountpoint for which the information should be displayed.
+**path**:  
+typeof: string  
+default: "/"  
+Any path residing in the filesystem or mountpoint for which the information should be displayed.
 
-**interval**:   
-	typeof: integer  
-	default: 30   
-	The interval in which the information gets polled.
+**interval**:  
+typeof: integer  
+default: 30  
+The interval in which the information gets polled.
 
-**format**:   
-	typeof: string   
-	default: "{percentage_used}%"   
-	The format, how information should be displayed.
+**format**:  
+typeof: string  
+default: "{percentage\_used}%"  
+The format, how information should be displayed.
 
-**rotate**:   
-	typeof: integer   
-	Positive value to rotate the text label.
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-**states**:   
-	typeof: object   
-	A number of disk utilization states which get activated on certain percentage thresholds (percentage_used). See **waybar-states(5)**.
+**states**:  
+typeof: object  
+A number of disk utilization states which get activated on certain percentage thresholds (percentage\_used). See **waybar-states(5)**.
 
-**max-length**:   
-	typeof: integer   
-	The maximum length in character the module should display.
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**on-click**:   
-	typeof: string   
-	Command to execute when clicked on the module.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module.
 
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module.
 
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**tooltip-format**:   
-	typeof: string   
-	default: "{used} out of {total} used ({percentage_used}%)"   
-	The format of the information displayed in the tooltip.
+**tooltip-format**:  
+typeof: string  
+default: "{used} out of {total} used ({percentage\_used}%)"  
+The format of the information displayed in the tooltip.
 
-**unit**:   
-	typeof: string   
-	Use with specific_free, specific_used, and speciifc_total to force calculation to always be in a certain unit. Accepts kB, kiB, MB, Mib, GB, GiB, TB, TiB.
+**unit**:  
+typeof: string  
+Use with specific\_free, specific\_used, and speciifc\_total to force calculation to always be in a certain unit. Accepts kB, kiB, MB, Mib, GB, GiB, TB, TiB.
 
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{percentage\_used}**: Percentage of disk in use.
 
@@ -128,19 +111,14 @@ Addressed by **disk**
 
 **{specific\_free}**: Amount of available disk space for normal users in a specific unit. Deaults to bytes.
 
+EXAMPLES
+========
 
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "disk": {
     	"interval": 30,
     	"format": "{percentage_free}% free on {path}",
     }
 
-    .RS 4
     "disk": {
     	"interval": 30,
     	"format": "{specific_free:0.2f} GB out of {specific_total:0.2f} GB available. Alternatively {free} out of {total} available",
@@ -148,14 +126,9 @@ Addressed by **disk**
     	// 1434.25 GB out of 2000.00 GB available. Alternatively 1.4TiB out of 1.9TiB available.
     }
 
+STYLE
+=====
 
-<a name="style"></a>
-
-# Style
-
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#disk**
+> ·
+>
+> **\#disk**

@@ -1,130 +1,113 @@
-# waybar-battery(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - battery module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **battery** module displays the current capacity and state (eg. charging) of your battery.
 
+CONFIGURATION
+=============
 
-<a name="configuration"></a>
+**bat**:  
+typeof: string  
+The battery to monitor, as in /sys/class/power\_supply/ instead of auto detect.
 
-# Configuration
+**adapter**:  
+typeof: string  
+The adapter to monitor, as in /sys/class/power\_supply/ instead of auto detect.
 
+**full-at**:  
+typeof: integer  
+Define the max percentage of the battery, for when you've set the battery to stop charging at a lower level to save it. For example, if you've set the battery to stop at 80% that will become the new 100%.
 
-**bat**:   
-	typeof: string   
-	The battery to monitor, as in /sys/class/power_supply/ instead of auto detect.
+**design-capacity**:  
+typeof: bool  
+default: false  
+Option to use the battery design capacity instead of it's current maximal capacity.
 
-**adapter**:   
-	typeof: string   
-	The adapter to monitor, as in /sys/class/power_supply/ instead of auto detect.
+**interval**:  
+typeof: integer  
+default: 60  
+The interval in which the information gets polled.
 
-**full-at**:   
-	typeof: integer   
-	Define the max percentage of the battery, for when you've set the battery to stop charging at a lower level to save it. For example, if you've set the battery to stop at 80% that will become the new 100%.
+**states**:  
+typeof: object  
+A number of battery states which get activated on certain capacity levels. See **waybar-states(5)**.
 
-**design-capacity**:   
-	typeof: bool   
-	default: false   
-	Option to use the battery design capacity instead of it's current maximal capacity.
+**format**:  
+typeof: string  
+default: {capacity}%  
+The format, how information should be displayed.
 
-**interval**:   
-	typeof: integer   
-	default: 60   
-	The interval in which the information gets polled.
+**format-time**:  
+typeof: string  
+default: {H} h {M} min  
+The format, how the time should be displayed.
 
-**states**:   
-	typeof: object   
-	A number of battery states which get activated on certain capacity levels. See **waybar-states(5)**.
+**format-icons**:  
+typeof: array/object  
+Based on the current capacity, the corresponding icon gets selected.  
+The order is **low** to **high**. Or by the state if it is an object.
 
-**format**:   
-	typeof: string   
-	default: {capacity}%   
-	The format, how information should be displayed.
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
-**format-time**:   
-	typeof: string   
-	default: {H} h {M} min   
-	The format, how the time should be displayed.
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**format-icons**:   
-	typeof: array/object   
-	Based on the current capacity, the corresponding icon gets selected.   
-	The order is **low** to **high**. Or by the state if it is an object.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**max-length**:   
-	typeof: integer  
-	The maximum length in character the module should display.
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**rotate**:   
-	typeof: integer  
-	Positive value to rotate the text label.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**on-click**:   
-	typeof: string   
-	Command to execute when clicked on the module.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module.
 
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module.
+**bat-compatibility**:  
+typeof: bool  
+default: false  
+Option to enable battery compatibility if not detected.
 
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
-
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
-
-**bat-compatibility**:   
-	typeof: bool   
-	default: false   
-	Option to enable battery compatibility if not detected.
-
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{capacity}**: Capacity in percentage
 
@@ -134,65 +117,42 @@ The **battery** module displays the current capacity and state (eg. charging) of
 
 **{time}**: Estimate of time until full or empty. Note that this is based on the power draw at the last refresh time, not an average.
 
-
-<a name="time-format"></a>
-
-# Time Format
-
+TIME FORMAT
+===========
 
 The **battery** module allows you to define how time should be formatted via **format-time**.
 
-The three arguments are:
-**{H}**: Hours
-**{M}**: Minutes
-**{m}**: Zero-padded minutes
+The three arguments are: **{H}**: Hours **{M}**: Minutes **{m}**: Zero-padded minutes
 
-
-<a name="custom-formats"></a>
-
-# Custom Formats
-
+CUSTOM FORMATS
+==============
 
 The **battery** module allows one to define custom formats based on up to two factors. The best fitting format will be selected.
 
-**format-&lt;state&gt;**: With **states**, a custom format can be set depending on the capacity of your battery.
+**format-\<state\>**: With **states**, a custom format can be set depending on the capacity of your battery.
 
-**format-&lt;status&gt;**: With the status, a custom format can be set depending on the status in /sys/class/power_supply/&lt;bat&gt;/status (in lowercase).
+**format-\<status\>**: With the status, a custom format can be set depending on the status in /sys/class/power\_supply/\<bat\>/status (in lowercase).
 
-**format-&lt;status&gt;-&lt;state&gt;**: You can also set a custom format depending on both values.
+**format-\<status\>-\<state\>**: You can also set a custom format depending on both values.
 
+STATES
+======
 
-<a name="states"></a>
+> ·
+>
+> Every entry (**state**) consists of a **\<name\>** (typeof: **string**) and a **\<value\>** (typeof: **integer**).
 
-# States
+> ·
+>
+> The state can be addressed as a CSS class in the **style.css**. The name of the CSS class is the **\<name\>** of the state. Each class gets activated when the current capacity is equal or below the configured **\<value\>**.
 
+> ·
+>
+> Also each state can have its own **format**. Those con be configured via **format-\<name\>**. Or if you want to differentiate a bit more even as **format-\<status\>-\<state\>**. For more information see **custom-formats**.
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-Every entry (**state**) consists of a **&lt;name&gt;** (typeof: **string**) and a **&lt;value&gt;** (typeof: **integer**).
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-The state can be addressed as a CSS class in the **style.css**. The name of the CSS class is the **&lt;name&gt;** of the state.	Each class gets activated when the current capacity is equal or below the configured **&lt;value&gt;**.
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-Also each state can have its own **format**. Those con be configured via **format-&lt;name&gt;**. Or if you want to differentiate a bit more even as **format-&lt;status&gt;-&lt;state&gt;**. For more information see **custom-formats**.
+EXAMPLES
+========
 
-
-
-
-
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "battery": {
     	"bat": "BAT2",
     	"interval": 60,
@@ -205,44 +165,33 @@ Also each state can have its own **format**. Those con be configured via **forma
     	"max-length": 25
     }
 
+STYLE
+=====
 
-<a name="style"></a>
+> ·
+>
+> **\#battery**
 
-# Style
+> ·
+>
+> **\#battery.\<status\>**
+>
+> > ·
+> >
+> > **\<status\>** is the value of /sys/class/power\_supply/\<bat\>/status in lowercase.
 
+> ·
+>
+> **\#battery.\<state\>**
+>
+> > ·
+> >
+> > **\<state\>** can be defined in the **config**. For more information see **states**.
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery.&lt;status&gt;**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**&lt;status&gt;** is the value of /sys/class/power_supply/&lt;bat&gt;/status in lowercase.
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery.&lt;state&gt;**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**&lt;state&gt;** can be defined in the **config**. For more information see **states**.
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#battery.&lt;status&gt;.&lt;state&gt;**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-Combination of both **&lt;status&gt;** and **&lt;state&gt;**.
+> ·
+>
+> **\#battery.\<status\>.\<state\>**
+>
+> > ·
+> >
+> > Combination of both **\<status\>** and **\<state\>**.

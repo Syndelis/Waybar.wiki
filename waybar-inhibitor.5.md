@@ -1,109 +1,87 @@
-# waybar-inhibitor(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - inhibitor module
 
+DESCRIPTION
+===========
 
-<a name="description"></a>
+The **inhibitor** module allows one to take an inhibitor lock that logind provides. See **systemd-inhibit**(1) for more information.
 
-# Description
+CONFIGURATION
+=============
 
+**what**:  
+typeof: string or array  
+The inhibitor lock or locks that should be taken when active. The available inhibitor locks are **idle**, **shutdown**, **sleep**, **handle-power-key**, **handle-suspend-key**, **handle-hibernate-key** and **handle-lid-switch**.
 
-The **inhibitor** module allows one to take an inhibitor lock that logind provides.
-See **systemd-inhibit**(1) for more information.
+**format**:  
+typeof: string  
+The format, how the state should be displayed.
 
+**format-icons**:  
+typeof: array  
+Based on the current state, the corresponding icon gets selected.
 
-<a name="configuration"></a>
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-# Configuration
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**what**:   
-	typeof: string or array   
-	The inhibitor lock or locks that should be taken when active. The available inhibitor locks are **idle**, **shutdown**, **sleep**, **handle-power-key**, **handle-suspend-key**, **handle-hibernate-key** and **handle-lid-switch**.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**format**:   
-	typeof: string   
-	The format, how the state should be displayed.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module. A click also toggles the state
 
-**format-icons**:   
-	typeof: array   
-	Based on the current state, the corresponding icon gets selected.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**rotate**:   
-	typeof: integer   
-	Positive value to rotate the text label.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**max-length**:   
-	typeof: integer   
-	The maximum length in character the module should display.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module.
 
-**on-click**:   
-	typeof: string   
-	Command to execute when clicked on the module. A click also toggles the state
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
-
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
-
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module.
-
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module.
-
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
-
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
-
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{status}**: status (**activated** or **deactivated**)
 
 **{icon}**: Icon, as defined in **format-icons**
 
+EXAMPLES
+========
 
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "inhibitor": {
     	"what": "handle-lid-switch",
     	"format": "{icon}",

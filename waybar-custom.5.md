@@ -1,154 +1,135 @@
-# waybar-custom(5)
-
-2023-10-11
-
+NAME
+====
 
 waybar - custom module
 
+DESCRIPTION
+===========
 
-<a name="description"></a>
+The **custom** module displays either the output of a script or static text. To display static text, specify only the **format** field.
 
-# Description
+CONFIGURATION
+=============
 
+Addressed by **custom/\<name\>**
 
-The **custom** module displays either the output of a script or static text.
-To display static text, specify only the **format** field.
+**exec**:  
+typeof: string  
+The path to the script, which should be executed.
 
+**exec-if**:  
+typeof: string  
+The path to a script, which determines if the script in **exec** should be executed.  
+**exec** will be executed if the exit code of **exec-if** equals 0.
 
-<a name="configuration"></a>
+**exec-on-event**:  
+typeof: bool  
+default: true  
+If an event command is set (e.g. **on-click** or **on-scroll-up**) then re-execute the script after executing the event command.
 
-# Configuration
+**return-type**:  
+typeof: string  
+See **return-type**
 
+**interval**:  
+typeof: integer  
+The interval (in seconds) in which the information gets polled.  
+Use **once** if you want to execute the module only on startup.  
+You can update it manually with a signal. If no **interval** or **signal** is defined, it is assumed that the out script loops it self.  
+If a **signal** is defined then the script will run once on startup and will will only update with a signal.
 
-Addressed by **custom/&lt;name&gt;**
+**restart-interval**:  
+typeof: integer  
+The restart interval (in seconds).  
+Can't be used with the **interval** option, so only with continuous scripts.  
+Once the script exit, it'll be re-executed after the **restart-interval**.
 
-**exec**:   
-	typeof: string   
-	The path to the script, which should be executed.
+**signal**:  
+typeof: integer  
+The signal number used to update the module.  
+The number is valid between 1 and N, where **SIGRTMIN+N** = **SIGRTMAX**.  
+If no interval is defined then a signal will be the only way to update the module.
 
-**exec-if**:   
-	typeof: string   
-	The path to a script, which determines if the script in **exec** should be executed.   
-	**exec** will be executed if the exit code of **exec-if** equals 0.
+**format**:  
+typeof: string  
+default: {}  
+The format, how information should be displayed. On {} data gets inserted.
 
-**exec-on-event**:   
-	typeof: bool   
-	default: true   
-	If an event command is set (e.g. **on-click** or **on-scroll-up**) then re-execute the script after executing the event command.
+**format-icons**:  
+typeof: array  
+Based on the set percentage, the corresponding icon gets selected. The order is **low** to **high**.
 
-**return-type**:   
-	typeof: string   
-	See **return-type**
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-**interval**:   
-	typeof: integer   
-	The interval (in seconds) in which the information gets polled.   
-	Use **once** if you want to execute the module only on startup.   
-	You can update it manually with a signal. If no **interval** or **signal** is defined, it is assumed that the out script loops it self.   
-	If a **signal** is defined then the script will run once on startup and will will only update with a signal.
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
-**restart-interval**:   
-	typeof: integer   
-	The restart interval (in seconds).   
-	Can't be used with the **interval** option, so only with continuous scripts.   
-	Once the script exit, it'll be re-executed after the **restart-interval**.
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**signal**:   
-	typeof: integer   
-	The signal number used to update the module.   
-	The number is valid between 1 and N, where **SIGRTMIN+N** = **SIGRTMAX**.   
-	If no interval is defined then a signal will be the only way to update the module.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**format**:   
-	typeof: string   
-	default: {}   
-	The format, how information should be displayed. On {} data gets inserted.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module.
 
-**format-icons**:   
-	typeof: array   
-	Based on the set percentage, the corresponding icon gets selected. The order is **low** to **high**.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**rotate**:   
-	typeof: integer   
-	Positive value to rotate the text label.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**max-length**:   
-	typeof: integer   
-	The maximum length in character the module should display.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module.
 
-**on-click**:   
-	typeof: string   
-	Command to execute when clicked on the module.
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
+**escape**:  
+typeof: bool  
+default: false  
+Option to enable escaping of script output.
 
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
+RETURN-TYPE
+===========
 
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module.
+When **return-type** is set to **json**, Waybar expects the **exec**-script to output its data in JSON format. This should look like this:
 
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module.
-
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
-
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
-
-**escape**:   
-	typeof: bool   
-	default: false   
-	Option to enable escaping of script output.
-
-
-<a name="return-type"></a>
-
-# Return-Type
-
-
-When **return-type** is set to **json**, Waybar expects the **exec**-script  to output its data in JSON format.
-This should look like this:
-
-    .RS 4
     {"text": "$text", "tooltip": "$tooltip", "class": "$class", "percentage": $percentage }
 
 The **class** parameter also accepts an array of strings.
 
-If nothing or an invalid option is specified, Waybar expects i3blocks style output. Values are **newline** separated.
-This should look like this:
+If nothing or an invalid option is specified, Waybar expects i3blocks style output. Values are **newline** separated. This should look like this:
 
-    .RS 4
     $text\n$tooltip\n$class*
 
 **class** is a CSS class, to apply different styles in **style.css**
 
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{}**: Output of the script.
 
@@ -156,19 +137,12 @@ This should look like this:
 
 **{icon}**: An icon from 'format-icons' according to percentage.
 
+EXAMPLES
+========
 
-<a name="examples"></a>
+Spotify:
+--------
 
-# Examples
-
-
-
-<a name="spotify"></a>
-
-### Spotify:
-
-
-    .RS 4
     "custom/spotify": {
     	"format": " {}",
     	"max-length": 40,
@@ -178,13 +152,9 @@ This should look like this:
     	"return-type": "json"
     }
 
+mpd:
+----
 
-<a name="mpd"></a>
-
-### mpd:
-
-
-    .RS 4
     "custom/mpd": {
     	"format": "♪ {}",
     	//"max-length": 15,
@@ -195,13 +165,9 @@ This should look like this:
     	"on-click-right": "sonata"
     }
 
+cmus:
+-----
 
-<a name="cmus"></a>
-
-### cmus:
-
-
-    .RS 4
     "custom/cmus": {
     	"format": "♪ {}",
     	//"max-length": 15,
@@ -212,14 +178,10 @@ This should look like this:
     	"escape": true                                       //handle markup entities
     }
 
-
-<a name="pacman"></a>
-
-### Pacman
+Pacman
+------
 
 
-    .RS 4
-    
     "custom/pacman": {
     	"format": "{}  ",
     	"interval": "once",
@@ -228,13 +190,9 @@ This should look like this:
     	"signal": 8
     }
 
+Alternate Pacman
+----------------
 
-<a name="alternate-pacman"></a>
-
-### Alternate Pacman
-
-
-    .RS 4
     "custom/pacman": {
     	"format": "{}  ",
     	"interval": 3600,                     // every hour
@@ -246,24 +204,17 @@ This should look like this:
 
 You can use the signal and update the number of available packages with **pkill -RTMIN+8 waybar**.
 
+STYLE
+=====
 
-<a name="style"></a>
+> ·
+>
+> **\#custom-\<name\>**
 
-# Style
+> ·
+>
+> **\#custom-\<name\>.\<class\>**
 
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#custom-&lt;name&gt;**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#custom-&lt;name&gt;.&lt;class&gt;**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**&lt;class&gt;** can be set by the script. For more information see **return-type**
+> ·
+>
+> **\<class\>** can be set by the script. For more information see **return-type**

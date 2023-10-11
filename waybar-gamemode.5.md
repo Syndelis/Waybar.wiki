@@ -1,106 +1,82 @@
-# waybar-gamemode(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - gamemode module
 
+DESCRIPTION
+===========
 
-<a name="description"></a>
-
-# Description
-
-
-The **gamemode** module displays if any game or application is running with   
+The **gamemode** module displays if any game or application is running with  
 Feral Gamemode optimizations.
 
+CONFIGURATION
+=============
 
-<a name="configuration"></a>
+**format**:  
+typeof: string  
+default: {glyph}  
+The text format.
 
-# Configuration
+**format-alt**:  
+typeof: string  
+default: {glyph} {count}  
+The text format when toggled.
 
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**format**:   
-	typeof: string   
-	default: {glyph}   
-	The text format.
+**tooltip-format**:  
+typeof: string  
+default: Games running: {glyph}  
+The text format of the tooltip.
 
-**format-alt**:   
-	typeof: string   
-	default: {glyph} {count}   
-	The text format when toggled.
+**hide-not-running**:  
+typeof: bool  
+default: true  
+Defines if the module should be hidden if no games are running.
 
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
+**use-icon**:  
+typeof: bool  
+default: true  
+Defines if the module should display a GTK icon instead of the specified **glyph**
 
-**tooltip-format**:   
-	typeof: string   
-	default: Games running: {glyph}   
-	The text format of the tooltip.
+**glyph**:  
+typeof: string  
+default:   
+The string icon to display. Only visible if **use-icon** is set to false.
 
-**hide-not-running**:   
-	typeof: bool   
-	default: true   
-	Defines if the module should be hidden if no games are running.
+**icon-name**:  
+typeof: string  
+default: input-gaming-symbolic  
+The GTK icon to display. Only visible if **use-icon** is set to true.
 
-**use-icon**:   
-	typeof: bool   
-	default: true   
-	Defines if the module should display a GTK icon instead of the specified **glyph**
+**icon-size**:  
+typeof: unsigned integer  
+default: 20  
+Defines the size of the icons.
 
-**glyph**:   
-	typeof: string   
-	default:    
-	The string icon to display. Only visible if **use-icon** is set to false.
+**icon-spacing**:  
+typeof: unsigned integer  
+default: 4  
+Defines the spacing between the icon and the text.
 
-**icon-name**:   
-	typeof: string   
-	default: input-gaming-symbolic   
-	The GTK icon to display. Only visible if **use-icon** is set to true.
-
-**icon-size**:   
-	typeof: unsigned integer   
-	default: 20   
-	Defines the size of the icons.
-
-**icon-spacing**:   
-	typeof: unsigned integer   
-	default: 4   
-	Defines the spacing between the icon and the text.
-
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{glyph}**: The string icon glyph to use instead.
 
 **{count}**: The amount of games running with gamemode optimizations.
 
-
-<a name="tooltip-format-replacements"></a>
-
-# Tooltip Format Replacements
-
+TOOLTIP FORMAT REPLACEMENTS
+===========================
 
 **{count}**: The amount of games running with gamemode optimizations.
 
+EXAMPLES
+========
 
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "gamemode": {
     	"format": "{glyph}",
     	"format-alt": "{glyph} {count}",
@@ -113,21 +89,14 @@ Feral Gamemode optimizations.
     	"tooltip": true,
     	"tooltip-format": "Games running: {count}"
     }
-    
 
+STYLE
+=====
 
-<a name="style"></a>
+> ·
+>
+> **\#gamemode**
 
-# Style
-
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#gamemode**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#gamemode.running**
+> ·
+>
+> **\#gamemode.running**

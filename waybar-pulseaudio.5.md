@@ -1,134 +1,117 @@
-# waybar-pulseaudio(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - pulseaudio module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **pulseaudio** module displays the current volume reported by PulseAudio.
 
 Additionally you can control the volume by scrolling **up** or **down** while the cursor is over the module.
 
+CONFIGURATION
+=============
 
-<a name="configuration"></a>
+**format**:  
+typeof: string  
+default: {volume}%  
+The format, how information should be displayed. This format is used when other formats aren't specified.
 
-# Configuration
+**format-bluetooth**:  
+typeof: string  
+This format is used when using bluetooth speakers.
 
+**format-muted**:  
+typeof: string  
+This format is used when the sound is muted.
 
-**format**:   
-	typeof: string    
-	default: {volume}%   
-	The format, how information should be displayed. This format is used when other formats aren't specified.
+**format-source**:  
+typeof: string  
+default: {volume}%  
+This format used for the source.
 
-**format-bluetooth**:   
-	typeof: string   
-	This format is used when using bluetooth speakers.
+**format-source-muted**:  
+typeof: string  
+This format is used when the source is muted.
 
-**format-muted**:   
-	typeof: string   
-	This format is used when the sound is muted.
+**format-icons**:  
+typeof: array  
+Based on the current port-name and volume, the corresponding icon gets selected. The order is **low** to **high**. See **Icons**.
 
-**format-source**:   
-	typeof: string   
-	default: {volume}%   
-	This format used for the source.
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-**format-source-muted**:   
-	typeof: string   
-	This format is used when the source is muted.
+**states**:  
+typeof: object  
+A number of volume states which get activated on certain volume levels. See **waybar-states(5)**.
 
-**format-icons**:   
-	typeof: array   
-	Based on the current port-name and volume, the corresponding icon gets selected. The order is **low** to **high**. See **Icons**.
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
-**rotate**:   
-	typeof: integer   
-	Positive value to rotate the text label.
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**states**:   
-	typeof: object   
-	A number of volume states which get activated on certain volume levels. See **waybar-states(5)**.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**max-length**:   
-	typeof: integer   
-	The maximum length in character the module should display.
+**scroll-step**:  
+typeof: float  
+default: 1.0  
+The speed in which to change the volume when scrolling.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**scroll-step**:   
-	typeof: float   
-	default: 1.0   
-	The speed in which to change the volume when scrolling.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**on-click**:   
-	typeof: string   
-	Command to execute when clicked on the module.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module. This replaces the default behaviour of volume control.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module. This replaces the default behaviour of volume control.
 
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module. This replaces the default behaviour of volume control.
+**reverse-scrolling**:  
+typeof: bool  
+Option to reverse the scroll direction.
 
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module. This replaces the default behaviour of volume control.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
+**max-volume**:  
+typeof: integer  
+default: 100  
+The maximum volume that can be set, in percentage.
 
-**reverse-scrolling**:   
-	typeof: bool   
-	Option to reverse the scroll direction.
+**ignored-sinks**:  
+typeof: array  
+Sinks in this list will not be shown as the active sink by Waybar. Entries should be the sink's description field.
 
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
-
-**max-volume**:   
-	typeof: integer   
-	default: 100   
-	The maximum volume that can be set, in percentage.
-
-**ignored-sinks**:   
-	typeof: array   
-	Sinks in this list will not be shown as the active sink by Waybar. Entries should be the sink's description field.
-
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{desc}**: Pulseaudio port's description, for bluetooth it'll be the device name.
 
@@ -138,83 +121,60 @@ Additionally you can control the volume by scrolling **up** or **down** while th
 
 **{format\_source}**: Source format, **format-source**, **format-source-muted**.
 
-
-<a name="icons"></a>
-
-# Icons:
-
+ICONS:
+======
 
 The following strings for **format-icons** are supported.
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-the device name
-
+> ·
+>
+> the device name
 
 If they are found in the current PulseAudio port name, the corresponding icons will be selected.
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**default** (Shown, when no other port is found)
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**headphone**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**speaker**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**hdmi**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**headset**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**hands-free**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**portable**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**car**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**hifi**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**phone**
+> ·
+>
+> **default** (Shown, when no other port is found)
 
+> ·
+>
+> **headphone**
 
+> ·
+>
+> **speaker**
 
+> ·
+>
+> **hdmi**
 
-<a name="examples"></a>
+> ·
+>
+> **headset**
 
-# Examples
+> ·
+>
+> **hands-free**
 
+> ·
+>
+> **portable**
 
-    .RS 4
+> ·
+>
+> **car**
+
+> ·
+>
+> **hifi**
+
+> ·
+>
+> **phone**
+
+EXAMPLES
+========
+
     "pulseaudio": {
     	"format": "{volume}% {icon}",
     	"format-bluetooth": "{volume}% {icon}",
@@ -233,24 +193,17 @@ If they are found in the current PulseAudio port name, the corresponding icons w
     	"on-click": "pavucontrol"
     }
 
+STYLE
+=====
 
-<a name="style"></a>
+> ·
+>
+> **\#pulseaudio**
 
-# Style
+> ·
+>
+> **\#pulseaudio.bluetooth**
 
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#pulseaudio**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#pulseaudio.bluetooth**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#pulseaudio.muted**
+> ·
+>
+> **\#pulseaudio.muted**

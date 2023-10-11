@@ -1,59 +1,43 @@
-# waybar-hyprland-window(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - hyprland window module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **window** module displays the title of the currently focused window in Hyprland.
 
-
-<a name="configuration"></a>
-
-# Configuration
-
+CONFIGURATION
+=============
 
 Addressed by **hyprland/window**
 
-**format**:   
-	typeof: string   
-	default: {title}   
-	The format, how information should be displayed. On {} the current window title is displayed.
+**format**:  
+typeof: string  
+default: {title}  
+The format, how information should be displayed. On {} the current window title is displayed.
 
-**rewrite**:   
-	typeof: object   
-	Rules to rewrite window title. See **rewrite rules**.
+**rewrite**:  
+typeof: object  
+Rules to rewrite window title. See **rewrite rules**.
 
-**separate-outputs**:   
-	typeof: bool   
-	Show the active window of the monitor the bar belongs to, instead of the focused window.
+**separate-outputs**:  
+typeof: bool  
+Show the active window of the monitor the bar belongs to, instead of the focused window.
 
-**icon**:   
-	typeof: bool   
-	default: false   
-	Option to hide the application icon.
+**icon**:  
+typeof: bool  
+default: false  
+Option to hide the application icon.
 
-**icon-size**:   
-	typeof: integer   
-	default: 24   
-	Option to change the size of the application icon.
+**icon-size**:  
+typeof: integer  
+default: 24  
+Option to change the size of the application icon.
 
-
-<a name="format-replacements"></a>
-
-# Format Replacements
+FORMAT REPLACEMENTS
+===================
 
 See the output of "hyprctl clients" for examples
 
@@ -65,15 +49,10 @@ See the output of "hyprctl clients" for examples
 
 **{initialClass}**: The initial class of the focused window.
 
+REWRITE RULES
+=============
 
-<a name="rewrite-rules"></a>
-
-# Rewrite Rules
-
-
-**rewrite** is an object where keys are regular expressions and values are
-rewrite rules if the expression matches. Rules may contain references to
-captures of the expression.
+**rewrite** is an object where keys are regular expressions and values are rewrite rules if the expression matches. Rules may contain references to captures of the expression.
 
 Regular expression and replacement follow ECMA-script rules.
 
@@ -81,13 +60,9 @@ If no expression matches, the title is left unchanged.
 
 Invalid expressions (e.g., mismatched parentheses) are skipped.
 
+EXAMPLES
+========
 
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "hyprland/window": {
     	"format": "{}",
     	"rewrite": {
@@ -96,57 +71,39 @@ Invalid expressions (e.g., mismatched parentheses) are skipped.
     	}
     }
 
+STYLE
+=====
 
-<a name="style"></a>
+> ·
+>
+> **\#window**
 
-# Style
+> ·
+>
+> **window\#waybar.empty \#window** When no windows are in the workspace
 
+The following classes are applied to the entire Waybar rather than just the window widget:
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#window**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.empty #window** When no windows are in the workspace
+> ·
+>
+> **window\#waybar.empty** When no windows are in the workspace
 
+> ·
+>
+> **window\#waybar.solo** When one tiled window is visible in the workspace (floating windows may be present)
 
-The following classes are applied to the entire Waybar rather than just the
-window widget:
+> ·
+>
+> **window\#waybar.\<app\_id\>** Where **\<app\_id\>** is the **class** (e.g. **chromium**) of the solo tiled window in the workspace (use **hyprctl clients** to see classes)
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.empty** When no windows are in the workspace
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.solo** When one tiled window is visible in the workspace
-(floating windows may be present)
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.&lt;app\_id&gt;** Where **&lt;app\_id&gt;** is the **class** (e.g. **chromium**) of
-the solo tiled window in the workspace (use **hyprctl clients** to see classes)
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.floating** When there are only floating windows in the workspace
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.fullscreen** When there is a fullscreen window in the workspace;
-useful with Hyprland's **fullscreen, 1** mode
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**window#waybar.swallowing** When there is a swallowed window in the workspace
+> ·
+>
+> **window\#waybar.floating** When there are only floating windows in the workspace
+
+> ·
+>
+> **window\#waybar.fullscreen** When there is a fullscreen window in the workspace; useful with Hyprland's **fullscreen, 1** mode
+
+> ·
+>
+> **window\#waybar.swallowing** When there is a swallowed window in the workspace

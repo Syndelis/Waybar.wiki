@@ -1,189 +1,169 @@
-# waybar-mpd(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - mpd module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **mpd** module displays information about a running "Music Player Daemon" instance.
 
-
-<a name="configuration"></a>
-
-# Configuration
-
+CONFIGURATION
+=============
 
 Addressed by **mpd**
 
-**server**:   
-	typeof: string   
-	The network address or Unix socket path of the MPD server. If empty, connect to the default host.
+**server**:  
+typeof: string  
+The network address or Unix socket path of the MPD server. If empty, connect to the default host.
 
-**port**:   
-	typeof: integer   
-	The port MPD listens to. If empty, use the default port.
+**port**:  
+typeof: integer  
+The port MPD listens to. If empty, use the default port.
 
-**password**:   
-	typeof: string   
-	The password required to connect to the MPD server. If empty, no password is sent to MPD.
+**password**:  
+typeof: string  
+The password required to connect to the MPD server. If empty, no password is sent to MPD.
 
-**interval**:   
-	typeof: integer  
-	default: 5   
-	The interval in which the connection to the MPD server is retried
+**interval**:  
+typeof: integer  
+default: 5  
+The interval in which the connection to the MPD server is retried
 
-**timeout**:   
-	typeof: integer  
-	default: 30   
-	The timeout for the connection. Change this if your MPD server has a low \`connection_timeout\` setting
+**timeout**:  
+typeof: integer  
+default: 30  
+The timeout for the connection. Change this if your MPD server has a low \`connection\_timeout\` setting
 
-**unknown-tag**:   
-	typeof: string   
-	default: "N/A"   
-	The text to display when a tag is not present in the current song, but used in \`format\`
+**unknown-tag**:  
+typeof: string  
+default: "N/A"  
+The text to display when a tag is not present in the current song, but used in \`format\`
 
-**format**:   
-	typeof: string   
-	default: "{album} - {artist} - {title}"   
-	Information displayed when a song is playing.
+**format**:  
+typeof: string  
+default: "{album} - {artist} - {title}"  
+Information displayed when a song is playing.
 
-**format-stopped**:   
-	typeof: string   
-	default: "stopped"   
-	Information displayed when the player is stopped.
+**format-stopped**:  
+typeof: string  
+default: "stopped"  
+Information displayed when the player is stopped.
 
-**format-paused**:   
-	typeof: string   
-	This format is used when a song is paused.
+**format-paused**:  
+typeof: string  
+This format is used when a song is paused.
 
-**format-disconnected**:   
-	typeof: string   
-	default: "disconnected"   
-	Information displayed when the MPD server can't be reached.
+**format-disconnected**:  
+typeof: string  
+default: "disconnected"  
+Information displayed when the MPD server can't be reached.
 
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-**tooltip-format**:   
-	typeof: string   
-	default: "MPD (connected)"   
-	Tooltip information displayed when connected to MPD.
+**tooltip-format**:  
+typeof: string  
+default: "MPD (connected)"  
+Tooltip information displayed when connected to MPD.
 
-**tooltip-format-disconnected**:   
-	typeof: string   
-	default: "MPD (disconnected)"   
-	Tooltip information displayed when the MPD server can't be reached.
+**tooltip-format-disconnected**:  
+typeof: string  
+default: "MPD (disconnected)"  
+Tooltip information displayed when the MPD server can't be reached.
 
-**artist-len**:   
-	typeof: integer   
-	Maximum length of the Artist tag.
+**artist-len**:  
+typeof: integer  
+Maximum length of the Artist tag.
 
-**album-len**:   
-	typeof: integer   
-	Maximum length of the Album tag.
+**album-len**:  
+typeof: integer  
+Maximum length of the Album tag.
 
-**album-artist-len**:   
-	typeof: integer   
-	Maximum length of the Album Artist tag.
+**album-artist-len**:  
+typeof: integer  
+Maximum length of the Album Artist tag.
 
-**title-len**:   
-	typeof: integer   
-	Maximum length of the Title tag.
+**title-len**:  
+typeof: integer  
+Maximum length of the Title tag.
 
-**rotate**:   
-	typeof: integer   
-	Positive value to rotate the text label.
+**rotate**:  
+typeof: integer  
+Positive value to rotate the text label.
 
-**max-length**:   
-	typeof: integer   
-	The maximum length in character the module should display.
+**max-length**:  
+typeof: integer  
+The maximum length in character the module should display.
 
-**min-length**:   
-	typeof: integer   
-	The minimum length in characters the module should take up.
+**min-length**:  
+typeof: integer  
+The minimum length in characters the module should take up.
 
-**align**:   
-	typeof: float   
-	The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
+**align**:  
+typeof: float  
+The alignment of the text, where 0 is left-aligned and 1 is right-aligned. If the module is rotated, it will follow the flow of the text.
 
-**on-click**:   
-	typeof: string   
-	Command to execute when clicked on the module.
+**on-click**:  
+typeof: string  
+Command to execute when clicked on the module.
 
-**on-click-middle**:   
-	typeof: string   
-	Command to execute when middle-clicked on the module using mousewheel.
+**on-click-middle**:  
+typeof: string  
+Command to execute when middle-clicked on the module using mousewheel.
 
-**on-click-right**:   
-	typeof: string   
-	Command to execute when you right clicked on the module.
+**on-click-right**:  
+typeof: string  
+Command to execute when you right clicked on the module.
 
-**on-update**:   
-	typeof: string   
-	Command to execute when the module is updated.
+**on-update**:  
+typeof: string  
+Command to execute when the module is updated.
 
-**on-scroll-up**:   
-	typeof: string   
-	Command to execute when scrolling up on the module.
+**on-scroll-up**:  
+typeof: string  
+Command to execute when scrolling up on the module.
 
-**on-scroll-down**:   
-	typeof: string   
-	Command to execute when scrolling down on the module.
+**on-scroll-down**:  
+typeof: string  
+Command to execute when scrolling down on the module.
 
-**smooth-scrolling-threshold**:   
-	typeof: double   
-	Threshold to be used when scrolling.
+**smooth-scrolling-threshold**:  
+typeof: double  
+Threshold to be used when scrolling.
 
-**state-icons**:   
-	typeof: object   
-	default: {}   
-	Icon to show depending on the play/pause state of the player (**{ "playing": "...", "paused": "..." }**)
+**state-icons**:  
+typeof: object  
+default: {}  
+Icon to show depending on the play/pause state of the player (**{ "playing": "...", "paused": "..." }**)
 
-**consume-icons**:   
-	typeof: object   
-	default: {}   
-	Icon to show depending on the "consume" option (**{ "on": "...", "off": "..." }**)
+**consume-icons**:  
+typeof: object  
+default: {}  
+Icon to show depending on the "consume" option (**{ "on": "...", "off": "..." }**)
 
-**random-icons**:   
-	typeof: object   
-	default: {}   
-	Icon to show depending on the "random" option (**{ "on": "...", "off": "..." }**)
+**random-icons**:  
+typeof: object  
+default: {}  
+Icon to show depending on the "random" option (**{ "on": "...", "off": "..." }**)
 
-**repeat-icons**:   
-	typeof: object   
-	default: {}   
-	Icon to show depending on the "repeat" option (**{ "on": "...", "off": "..." }**)
+**repeat-icons**:  
+typeof: object  
+default: {}  
+Icon to show depending on the "repeat" option (**{ "on": "...", "off": "..." }**)
 
-**single-icons**:   
-	typeof: object   
-	default: {}   
-	Icon to show depending on the "single" option (**{ "on": "...", "off": "..." }**)
+**single-icons**:  
+typeof: object  
+default: {}  
+Icon to show depending on the "single" option (**{ "on": "...", "off": "..." }**)
 
+FORMAT REPLACEMENTS
+===================
 
-<a name="format-replacements"></a>
-
-# Format Replacements
-
-
-
-<a name="when-playingpaused"></a>
-
-### WHEN PLAYING/PAUSED
-
+WHEN PLAYING/PAUSED
+-------------------
 
 **{artist}**: The artist of the current song
 
@@ -215,12 +195,8 @@ Addressed by **mpd**
 
 **{singleIcon}**: The icon corresponding the "single" option (see **single-icons** option)
 
-
-
-<a name="when-stopped"></a>
-
-### WHEN STOPPED
-
+WHEN STOPPED
+------------
 
 **{consumeIcon}**: The icon corresponding the "consume" option (see **consume-icons** option)
 
@@ -230,21 +206,14 @@ Addressed by **mpd**
 
 **{singleIcon}**: The icon corresponding the "single" option (see **single-icons** option)
 
-
-<a name="when-disconnected"></a>
-
-### WHEN DISCONNECTED
-
+WHEN DISCONNECTED
+-----------------
 
 Currently, no format replacements when disconnected.
 
+EXAMPLES
+========
 
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "mpd": {
     	"format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ",
     	"format-disconnected": "Disconnected ",
@@ -271,34 +240,25 @@ Currently, no format replacements when disconnected.
     	"tooltip-format-disconnected": "MPD (disconnected)"
     }
 
+STYLE
+=====
 
-<a name="style"></a>
+> ·
+>
+> **\#mpd**
 
-# Style
+> ·
+>
+> **\#mpd.disconnected**
 
+> ·
+>
+> **\#mpd.stopped**
 
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#mpd**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#mpd.disconnected**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#mpd.stopped**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#mpd.playing**
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#mpd.paused**
+> ·
+>
+> **\#mpd.playing**
+
+> ·
+>
+> **\#mpd.paused**

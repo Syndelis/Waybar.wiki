@@ -1,52 +1,35 @@
-# waybar-sway-language(5)
-
-2023-10-11
-
-
-
-<a name="name"></a>
-
-# Name
-
+NAME
+====
 
 waybar - sway language module
 
-
-<a name="description"></a>
-
-# Description
-
+DESCRIPTION
+===========
 
 The **language** module displays the current keyboard layout in Sway
 
-
-<a name="configuration"></a>
-
-# Configuration
-
+CONFIGURATION
+=============
 
 Addressed by **sway/language**
 
-**format**:   
-	typeof: string   
-	default: {}   
-	The format, how layout should be displayed.
+**format**:  
+typeof: string  
+default: {}  
+The format, how layout should be displayed.
 
-**tooltip-format**:   
-	typeof: string   
-	default: {}   
-	The format, how layout should be displayed in tooltip.
+**tooltip-format**:  
+typeof: string  
+default: {}  
+The format, how layout should be displayed in tooltip.
 
-**tooltip**:   
-	typeof: bool   
-	default: true   
-	Option to disable tooltip on hover.
+**tooltip**:  
+typeof: bool  
+default: true  
+Option to disable tooltip on hover.
 
-
-<a name="format-replacements"></a>
-
-# Format Replacements
-
+FORMAT REPLACEMENTS
+===================
 
 **{short}**: Short name of layout (e.g. "us"). Equals to {}.
 
@@ -58,29 +41,20 @@ Addressed by **sway/language**
 
 **{flag}**: Country flag of layout.
 
+EXAMPLES
+========
 
-<a name="examples"></a>
-
-# Examples
-
-
-    .RS 4
     "sway/language": {
     	"format": "{}",
     },
-    
+
     "sway/language": {
     	"format": "{short} {variant}",
     }
 
+STYLE
+=====
 
-<a name="style"></a>
-
-# Style
-
-
-.ie n \{\h'-04'·\h'+03'\c
-.\}
-.el \{.IP · 4
-.\}
-**#language**
+> ·
+>
+> **\#language**
